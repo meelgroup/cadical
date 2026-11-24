@@ -56,7 +56,8 @@ struct Flags { // Variable flags.
   //
   Flags () {
     seen = keep = poison = removable = shrinkable = added = sweep =
-        backbone1 = backbone0 = false;
+        blockable = backbone1 = backbone0 = false;
+    factored_but_on_reconstruction_stack = false;
     subsume = elim = ternary = true;
     block = 3u;
     skip = assumed = failed = marked_signed = factor = 0;
