@@ -21,7 +21,7 @@
           cmake,
         }:
         stdenv.mkDerivation {
-          name = "cadical";
+          name = "meel-cadical";
           src = fs.toSource {
             root = ./.;
             fileset = fs.unions [
@@ -51,11 +51,11 @@
       packages = forAllSystems (
         system:
         let
-          cadical = nixpkgsFor.${system}.callPackage cadical-package { };
+          meel-cadical = nixpkgsFor.${system}.callPackage cadical-package { };
         in
         {
-          inherit cadical;
-          default = cadical;
+          inherit meel-cadical;
+          default = meel-cadical;
         }
       );
     };
