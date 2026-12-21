@@ -57,7 +57,7 @@ file(GLOB cadical_sources CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/src/*.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/contrib/*.cpp")
-list(FILTER cadical_sources EXCLUDE REGEX "/(cadical|mobical)\\.cpp$")
+list(FILTER cadical_sources EXCLUDE REGEX "/(cadical|mobical|ccadical|ipasir)\\.cpp$")
 
 add_library(cadical ${cadical_sources} ${CMAKE_CURRENT_BINARY_DIR}/cadical_gitsha1.cpp)
 
@@ -75,6 +75,10 @@ target_include_directories(cadical PUBLIC
     $<INSTALL_INTERFACE:include/cadical>)
 
 target_compile_features(cadical PUBLIC cxx_std_17)
+
+# Renames the namespace in this library and in everything that links it, so
+# it can share a process with upstream CaDiCaL (e.g. in bitwuzla).
+target_compile_definitions(cadical PUBLIC CaDiCaL=CaDiCaLMeel)
 
 # Fixed feature set: no API contracts, no tracing, frame-pointer kept for
 # profiling (-fno-omit-frame-pointer = --fp in the old configure script).
@@ -109,7 +113,8 @@ export(TARGETS cadical
 # Install all public headers flat into include/cadical/
 install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/src/"
     DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/cadical"
-    FILES_MATCHING PATTERN "*.hpp" PATTERN "*.h")
+    FILES_MATCHING PATTERN "*.hpp" PATTERN "*.h"
+    PATTERN "ccadical.h" EXCLUDE PATTERN "ipasir.h" EXCLUDE)
 install(EXPORT cadicalTargets
     FILE cadicalTargets.cmake
     DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/cadical")

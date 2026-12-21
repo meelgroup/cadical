@@ -1,0 +1,50 @@
+#ifndef _kitten_prefix_h_INCLUDED
+#define _kitten_prefix_h_INCLUDED
+
+// The meelgroup fork links next to upstream CaDiCaL and Kissat, which export
+// the same C symbols, so every non-static kitten function gets a prefix.
+
+#define citten_clause_with_id meel_citten_clause_with_id
+#define citten_clause_with_id_and_equivalence meel_citten_clause_with_id_and_equivalence
+#define citten_clause_with_id_and_exception meel_citten_clause_with_id_and_exception
+#define completely_backtrack_to_root_level meel_completely_backtrack_to_root_level
+#define kitten_add_prime_implicant meel_kitten_add_prime_implicant
+#define kitten_assume meel_kitten_assume
+#define kitten_assume_signed meel_kitten_assume_signed
+#define kitten_binary meel_kitten_binary
+#define kitten_clause meel_kitten_clause
+#define kitten_clause_with_id_and_exception meel_kitten_clause_with_id_and_exception
+#define kitten_clear meel_kitten_clear
+#define kitten_compute_clausal_core meel_kitten_compute_clausal_core
+#define kitten_compute_prime_implicant meel_kitten_compute_prime_implicant
+#define kitten_current_ticks meel_kitten_current_ticks
+#define kitten_failed meel_kitten_failed
+#define kitten_fixed meel_kitten_fixed
+#define kitten_fixed_signed meel_kitten_fixed_signed
+#define kitten_flip_and_implicant_for_signed_literal meel_kitten_flip_and_implicant_for_signed_literal
+#define kitten_flip_literal meel_kitten_flip_literal
+#define kitten_flip_phases meel_kitten_flip_phases
+#define kitten_flip_signed_literal meel_kitten_flip_signed_literal
+#define kitten_init meel_kitten_init
+#define kitten_no_terminator meel_kitten_no_terminator
+#define kitten_no_ticks_limit meel_kitten_no_ticks_limit
+#define kitten_randomize_phases meel_kitten_randomize_phases
+#define kitten_release meel_kitten_release
+#define kitten_set_logging meel_kitten_set_logging
+#define kitten_set_terminator meel_kitten_set_terminator
+#define kitten_set_ticks_limit meel_kitten_set_ticks_limit
+#define kitten_shrink_to_clausal_core meel_kitten_shrink_to_clausal_core
+#define kitten_shuffle_clauses meel_kitten_shuffle_clauses
+#define kitten_signed_value meel_kitten_signed_value
+#define kitten_solve meel_kitten_solve
+#define kitten_status meel_kitten_status
+#define kitten_trace_core meel_kitten_trace_core
+#define kitten_track_antecedents meel_kitten_track_antecedents
+#define kitten_traverse_core_clauses meel_kitten_traverse_core_clauses
+#define kitten_traverse_core_clauses_with_id meel_kitten_traverse_core_clauses_with_id
+#define kitten_traverse_core_ids meel_kitten_traverse_core_ids
+#define kitten_unit meel_kitten_unit
+#define kitten_value meel_kitten_value
+#define new_learned_klause meel_new_learned_klause
+
+#endif
