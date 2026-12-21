@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.18)
 project(cadical VERSION 3.0.1 LANGUAGES C CXX)
 
 option(BUILD_SHARED_LIBS "Build the shared library" ON)
+option(X86_EXTENSIONS "Use POPCNT and SSE4.2 on x86 (not in the x86-64 baseline)" ON)
 
 # ---- Compiler flags (only added if the compiler accepts them) ----
 include(CheckCXXCompilerFlag)
@@ -18,9 +19,10 @@ if(NOT WIN32)
         add_cxx_flag_if_supported("-fvisibility=hidden")
     endif()
 
-    add_cxx_flag_if_supported("-mpopcnt")
-    add_cxx_flag_if_supported("-msse4.2")
-    add_cxx_flag_if_supported("-mpclmul")
+    if(X86_EXTENSIONS)
+        add_cxx_flag_if_supported("-mpopcnt")
+        add_cxx_flag_if_supported("-msse4.2")
+    endif()
     if(CMAKE_BUILD_TYPE STREQUAL "Release")
         # add_cxx_flag_if_supported("-flto")
         # add_link_flag_if_supported("-flto")
